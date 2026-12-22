@@ -1,0 +1,3215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @keyframes navDrop {
+        from {
+          opacity: 0;
+         transform: translate3d(0, -100%, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+      .animate-nav-drop {
+        animation: navDrop 0.6s cubic-bezier(.8,.15,.4,.78) 0.15s both;
+      }
+
+      @keyframes logoMarquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-logo-marquee {
+    display: flex;
+    width: max-content;
+    animation: logoMarquee 22s linear infinite;
+  }
+
+  .logo-slider-wrapper:hover .animate-logo-marquee {
+    animation-play-state: paused;
+  }
+    </style>
+
+    <style>
+      /* Laptop and smaller */
+      @media (max-width: 1350px) {
+        main { height: auto !important; background: #fff !important; }
+        main > section:first-child { width: 100% !important; height: auto !important; padding: 16px 0; }
+      }
+
+      /* Keep dropdown panels inside narrow laptop screens */
+      @media (min-width: 1280px) and (max-width: 1350px) {
+        header nav > section:first-child > div, header nav > section:first-child > div > div { position: static !important; }
+        header div.invisible[class*="w-[1135px]"] { left: calc((100% - 1135px) / 2) !important; }
+      }
+
+      /* Header: two rows, full-width dropdowns */
+      @media (max-width: 1279px) {
+        header > nav { height: auto !important; flex-wrap: wrap; justify-content: flex-start !important; padding: 8px 16px 0 !important; column-gap: 4px; }
+        header > nav > section { display: contents !important; }
+
+        header nav > section:first-child > img { order: 1; height: 40px !important; margin-right: auto; }
+        header nav > section > section { order: 2; width: auto !important; gap: 4px; }
+        header nav > section:last-child > div:first-child { order: 3; width: 100% !important; margin: 8px 0 0; }
+        header nav input { width: auto !important; flex: 1; min-width: 0; }
+
+        header nav > section:first-child > div { order: 4; position: static !important; height: 44px !important; flex: 1 1 auto; max-width: 90px; }
+        header nav > section:first-child > div > div { position: static !important; width: 100% !important; height: 36px !important; justify-content: flex-end !important; cursor: pointer; }
+
+        /* MEN, WOMEN, KIDS ... dropdown panels */
+        header div.invisible[class*="w-[1135px]"] {
+          left: 0 !important; right: 0; width: auto !important; height: auto !important;
+          max-height: calc(100vh - 160px); overflow-y: auto !important;
+          padding: 12px !important; flex-wrap: wrap; align-items: stretch !important;
+        }
+        header div.invisible[class*="w-[1135px]"] > div { width: 20% !important; height: auto !important; }
+        header div.invisible[class*="w-[1135px]"] > div > div { width: 100% !important; height: auto !important; justify-content: flex-start !important; align-items: flex-start !important; padding: 0 8px 12px; }
+        header div.invisible[class*="w-[1135px]"] :is(table, th, td, p) { width: 100% !important; }
+        header div.invisible[class*="w-[1135px]"] :is(th, td, p) { height: auto !important; min-height: 23px; text-align: left; }
+        header div.invisible[class*="w-[1135px]"] hr { width: 80% !important; }
+
+        /* STUDIO dropdown */
+        header div.invisible[class*="w-[545px]"] { left: 0 !important; right: 0; margin: 0 auto; width: min(545px, 100%) !important; max-height: calc(100vh - 160px); overflow-y: auto !important; }
+        header div.invisible[class*="w-[545px]"] > div { width: 100% !important; }
+
+        /* Profile dropdown */
+        header div.invisible[class*="w-[292px]"] { right: 8px !important; max-width: calc(100% - 16px); max-height: calc(100vh - 110px); overflow-y: auto !important; }
+        header nav section section > div:first-child { justify-content: center !important; height: 48px !important; }
+
+        header nav section section > div:first-child h1 { height: 16px !important; }
+
+        /* Category cards */
+        main > section.gap-8 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 180px)); justify-content: center; height: auto !important; gap: 24px !important; padding: 0 16px; }
+        main > section.gap-8 > div { width: 100% !important; }
+      }
+
+      /* Tablet: 3 dropdown columns, footer wraps */
+      @media (max-width: 1099px) {
+        header div.invisible[class*="w-[1135px]"] > div { width: 33.333% !important; }
+
+        main > section:last-child { height: auto !important; padding: 0 16px 24px; }
+        main > section:last-child > div, main > section:last-child > hr, main > section:last-child > div > hr, main > section:last-child > div > div:last-child:not(.w-\[360px\]) { width: 100% !important; }
+        main > section:last-child > div { height: auto !important; }
+        main > section:last-child > div:first-child { flex-wrap: wrap; justify-content: space-between; row-gap: 32px; }
+        main > section:last-child > div:first-child > div { height: auto !important; }
+        main > section:last-child > div:first-child > div:last-child { width: 360px !important; max-width: 100%; }
+        main > section:last-child > div:first-child > div:last-child > * { max-width: 100%; }
+        main > section:last-child > div:nth-child(2) > div { height: auto !important; overflow-wrap: anywhere; }
+        main > section:last-child > div:nth-of-type(3) { flex-wrap: wrap; justify-content: center !important; gap: 12px !important; }
+        main > section:last-child > div:nth-of-type(3) > p { width: auto !important; height: auto !important; text-align: center; }
+      }
+
+      /* Mobile */
+      @media (max-width: 639px) {
+        header nav > section:first-child > div a { font-size: 12px; }
+        header div.invisible[class*="w-[1135px]"] > div { width: 50% !important; }
+
+        main > section.gap-8 { grid-template-columns: repeat(2, minmax(0, 180px)); gap: 16px !important; }
+        main > section.gap-8.mt-8 { margin-top: 16px !important; }
+        main h1[class*="text-[35px]"] { font-size: clamp(20px, 6.5vw, 35px) !important; text-align: center; }
+        main > section:nth-of-type(3) { height: 72px !important; }
+
+        main > section:last-child > div:first-child > div { width: 47% !important; }
+        main > section:last-child > div:first-child > div:last-child { width: 100% !important; }
+        header nav section section { gap: 0; }
+        header nav section section > div:first-child { width: 56px !important; }
+        main > section:last-child div[class*="h-[20px]"] { width: 100% !important; }
+        main > section:last-child li { width: 100% !important; height: auto !important; min-height: 23px; }
+      }
+    </style>
+    
+  </head>
+  <body class="font-['Google_Sans',sans-serif]">
+    <header class="animate-nav-drop sticky top-0 z-40">
+      <nav
+        class="w-full h-20 bg-white flex justify-evenly items-center shadow-md p-5"
+      >
+        <section
+          class="myntra w-[55%] h-[80px] flex items-center justify-start gap-1 pl-12"
+        >
+          <img
+            src="https://cdn.iconscout.com/icon/free/png-256/free-myntra-icon-svg-download-png-2249158.png?f=webp"
+            alt=""
+            class="h-[50px]"
+          />
+          <div class="h-[80px] flex flex-col justify-end items-center relative">
+            <div
+              class="group flex flex-col justify-between relative w-[66px] h-[50px] items-center"
+            >
+              <a
+                href="#"
+                class="font-bold text-sm translate-y-0 transition-text duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-xm"
+                >MEN</a
+              >
+
+              <div
+                class="block py-[2px] w-0 bg-[#f85175] opacity-0 transition-[width,opacity] duration-300 ease-[cubic-bezier(.17,.67,.83,.67)] group-hover:w-full group-hover:opacity-100"
+              ></div>
+
+              <!-- DROPDOWN -->
+              <div
+                class="invisible absolute top-full p-6 w-[1135px] h-[450px] bg-white z-50 left-0 flex overflow-hidden items-center outline outline-4 outline-[#f5f5f6] -outline-offset-9 z-[-10] cursor-mouse opacity-0 translate-y-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:opacity-100 group-hover:translate-y-0"
+              >
+                <div class="w-[216px] h-[445px]">
+                  <div
+                    class="w-[216px] h-[390px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0"
+                  >
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer font-semibold">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Topwear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            T-Shirt
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Casual Shirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Formal Shirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sweatshirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sweaters
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jackets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Blazers & Coats
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">Suits</td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Rain Jackets
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Indian & Festive Wear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kurtas & Kurta Seats
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sherwanis
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Nehru Jackets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">Dhotis</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[373px] bg-[#f5f5f6] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Bottomwear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jeans
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Casual Trousers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Formal Trousers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shorts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Track Pants & Joggers
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Innerwear & Sleepwear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Briefs & Trunks
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Boxers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Vests
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">Sleepwear & Loungewear</td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">Thermal</td>
+                        </tr>
+                      </tbody>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Plus Size
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px]">
+                  <div class="w-[216px] h-[330px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Footwear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Casual Shoes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports Shoes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Formal Shoes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sneakers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sandals & Floaters
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Flip Flops
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Socks
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Personal Care
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Sunglasses & Frames
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Watches
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[367px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Sports & Active Wear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports Shoes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports Sandals
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Active T-Shirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Track Pants & Shorts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Tracksuits
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jackets & Sweatshirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports & Accessories
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Swimwear
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Gadgets
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Smart Wearables
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Fitness Gadgets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Headphones
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">Speakers</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-white">
+                  <div class="w-[216px] h-[429px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Fashion Accessories
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Wallets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Belts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Perfumes & Body Mists
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Timmers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Deodorants
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Ties, Cufflinks & Pocket
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Squares
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Accessory Gift Sets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Caps & Hats
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Mufflers, Scarves & Gloves
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Phones Cases
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Rings & Wristwear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Helmets
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Bags & Backpacks
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f85175] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Luggages & Trolleys
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <!-- DROPDOWN -->
+            </div>
+          </div>
+
+          <div class="h-[80px] flex flex-col justify-end items-center relative">
+            <div
+              class="group flex flex-col justify-between relative w-[66px] h-[50px] items-center"
+            >
+              <a href="#" class="font-bold text-sm">WOMEN</a>
+              <div
+                class="block py-[2px] w-0 bg-[#F41CB2] opacity-0 transition-[width,opacity] duration-300 ease-[cubic-bezier(.17,.67,.83,.67)] group-hover:w-full group-hover:opacity-100"
+              ></div>
+              <!-- DROPDOWN -->
+               <div
+                class="invisible absolute top-full p-6 w-[1135px] h-[450px] bg-white z-50 left-[-4.4rem] flex overflow-hidden items-center outline outline-4 outline-[#f5f5f6] -outline-offset-9 z-[-10] cursor-mouse opacity-0 translate-y-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:opacity-100 group-hover:translate-y-0"
+              >
+                <div class="w-[216px] h-[445px]">
+                  <div
+                    class="w-[216px] h-[360px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0"
+                  >
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer font-semibold">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Indian & Fusion Wear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kurtas & Suits
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kurtis, Tunics & Tops
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sarees
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Ethnic Wear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Leggings & Salwars
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Skirts & Palazzos
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Dress Materials
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Lehenga Cholis
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Dupattas & Shawls
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Jackets
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Belts, Scarves & More
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Watches & Wearables
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[390px] bg-[#f5f5f6] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Western Wear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Dresses
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Tops
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Tshirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jeans
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Trousers & Capris
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shorts & Skirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Co-ords
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Playsuits
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jumpsuits
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shrugs
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sweaters & Sweatshirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jackets & Coats
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Blazers & Waistcoats
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Plus Size
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px]">
+                  <div class="w-[216px] h-[376px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Maternity
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Sunglasses & Frames
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Footwear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Flats
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Casual Shoes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Heels
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Boots
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports Shoes & Floaters
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Sports & Active Wear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Clothing
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Footwear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports Accessories
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports Equipment
+                          </td>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[344px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Lingerie & Sleepwear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bra
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Briefs
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shapewear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sleepwear & Loungewear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Swimwear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Camisoles & Thermals
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Beauty & Personal Care
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Makeup
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Skincare
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Premium Beauty
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">Lipsticks</td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">Fragrances</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-white">
+                  <div class="w-[216px] h-[382px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Gadgets
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Smart Wearables
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Fitness Gadgets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Headphones
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Speakers
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Jewellery
+                            </p>
+                          </th>
+                        </tr>
+                        <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Fashion Jewellery
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Fine Jewellery
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Earrings
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Backpacks
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Handbags, Bags & Wallets
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#F41CB2] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Luggages & Trolleys
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <!-- DROPDOWN -->
+            </div>
+          </div>
+
+          <div class="h-[80px] flex flex-col justify-end items-center relative">
+            <div
+              class="group flex flex-col justify-between relative w-[66px] h-[50px] items-center"
+            >
+              <a href="#" class="font-bold text-sm">KIDS</a>
+              <div
+                class="block py-[2px] w-0 bg-[#f25511] opacity-0 transition-[width,opacity] duration-300 ease-[cubic-bezier(.17,.67,.83,.67)] group-hover:w-full group-hover:opacity-100"
+              ></div>
+              <!-- DROPDOWN -->
+               <div
+                class="invisible absolute top-full p-6 w-[1135px] h-[450px] bg-white z-50 left-[-8.8rem] flex overflow-hidden items-center outline outline-4 outline-[#f5f5f6] -outline-offset-9 z-[-10] cursor-mouse opacity-0 translate-y-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:opacity-100 group-hover:translate-y-0"
+              >
+                <div class="w-[216px] h-[445px]">
+                  <div
+                    class="w-[216px] h-[350px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0"
+                  >
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer font-semibold">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Boys Clothing
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            T-Shirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shoes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jeans
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Trousers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Clothing Sets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Ethnic Wear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Track Pants & Pyjamas
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jackets & Sweatshirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Party Wear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Innerwear & thermals
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Nightwears & Loungewear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Value Packs
+                          </td>
+                        </tr>
+                      </tbody>
+                      
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[390px] bg-[#f5f5f6] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Girls Clothing
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Dresses
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Tops
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Tshirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Clothing Sets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Lehenga choli
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kurta Sets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Party wear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Dungarees & Jumpsuits
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Skirts & Shorts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Tights & Leggings
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jeans, Trousers & Capris
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jackets & Sweatshirts
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Innerwear & Thermals
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Nightwears & Loungewear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Value Packs
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px]">
+                  <div class="w-[216px] h-[367px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Footwear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Casual Shoes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Flipflops
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports Shoes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Flats
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sandals
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Heels
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            School Shoes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Socks
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Toys & Games
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Learning & Development
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Activity Toys
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Soft Toys
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Action Figure / Play set
+                          </td>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[337px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Infants
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bodysuits
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Rompers & Sleepsuits
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Clothing Sets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Tshirts & Tops
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Dresses
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bottom Wear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Winter Wear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Inner & Sleepwear
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Infant Care
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Home & Bath
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Personal Care
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-white">
+                  <div class="w-[216px] h-[436px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Kids Accessories
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bags & Backpacks
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Watches
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jewellery & Hair accessory
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sunglasses
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Masks & Protective Gears
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Caps & Hats
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Brands
+                            </p>
+                          </th>
+                        </tr>
+                        <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            H&M
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Max Kids
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Pantaloons
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            United Colors of Benetton
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kids
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           YK
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           U.S.Polo Assn. Kids
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Mothercare
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           HRX
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <!-- DROPDOWN -->
+            </div>
+          </div>
+
+          <div class="h-[80px] flex flex-col justify-end items-center relative">
+            <div
+              class="group flex flex-col justify-between relative w-[66px] h-[50px] items-center"
+            >
+              <a href="#" class="font-bold text-sm">HOME</a>
+              <div
+                class="block py-[2px] w-0 bg-[#ff912e] opacity-0 transition-[width,opacity] duration-300 ease-[cubic-bezier(.17,.67,.83,.67)] group-hover:w-full group-hover:opacity-100"
+              ></div>
+              <!-- DROPDOWN -->
+               <div
+                class="invisible absolute top-full p-6 w-[1135px] h-[450px] bg-white z-50 left-[-13.2rem] flex overflow-hidden items-center outline outline-4 outline-[#f5f5f6] -outline-offset-9 z-[-10] cursor-mouse opacity-0 translate-y-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:opacity-100 group-hover:translate-y-0"
+              >
+                <div class="w-[216px] h-[445px]">
+                  <div
+                    class="w-[216px] h-[413px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0"
+                  >
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer font-semibold">
+                            <p
+                              class="text-[#ff912e] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Bed Linen & Furnishing
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bed Runners
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Mattress Protectors
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bedsheets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bedding Sets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Blankets, Quilts & Dohars
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Pillows & Pillows Covers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bed Covers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Diwan Sets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Chair Pads & Covers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Sofa Covers
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer font-semibold">
+                            <p
+                              class="text-[#ff912e] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Flooring
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Floor Runners
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Carpets
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Floor Mats & Dhurries
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Door Mats
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[413px] bg-[#f5f5f6] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#ff912e] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Bath
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bath Towels
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hand & Face Towels
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Beach Towels
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Towels Set
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bath Rugs
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bath Robes
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bathroom Accessories
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shower Curtains
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#ff912e] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Lamps & Lighting
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Floor Lamps
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Ceiling Lamps
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Table Lamps
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Wall Lamps
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Outdoor Lamps
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            String Lamps
+                          </td>
+                    
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px]">
+                  <div class="w-[216px] h-[383px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#ff912e] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Home Decor
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Plants & Planters
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Aromas & Candles
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Clocks
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Mirrors
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Wall Decor
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Festive Decor
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Pooja Essentials
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Wall Shelves
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Foutains
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Showpieces & Vases
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Ottoman
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 text-sm"
+                            >                                                               
+                              Cushions & Covers
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#f25511] w-[191px] h-[39px] pt-4 text-sm"
+                            >                                                               
+                              Curtains
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[290px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#ff912e] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Furniture
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#ff912e] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Home Gift Sets
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#ff912e] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Kitchen & Table
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Table Runners
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Dinnerware & Serveware
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Cups and Mugs
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bakeware & Cookware
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kitchen Storage & Tools
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bar & Drinkware
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Table Covers & Furnishings
+                          </td>
+                         </tr>
+                      </tbody>
+                                     
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-white">
+                  <div class="w-[216px] h-[160px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#ff912e] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Storage
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bins
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hangers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Organisers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hooks & Holders
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Laundry Bags
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      
+                    </table>
+                  </div>
+                </div>
+              </div>  
+              <!-- DROPDOWN -->
+            </div>
+          </div>
+
+          <div class="h-[80px] flex flex-col justify-end items-center relative">
+            <div
+              class="group flex flex-col justify-between relative w-[66px] h-[50px] items-center cursor-pointer"
+            >
+              <a href="#" class="font-bold text-sm">BEAUTY</a>
+              <div
+                class="block py-[2px] w-0 bg-[#00C2D4] opacity-0 transition-[width,opacity] duration-300 ease-[cubic-bezier(.17,.67,.83,.67)] group-hover:w-full group-hover:opacity-100"
+              ></div>
+              <!-- DROPDOWN -->
+               <div
+                class="invisible absolute top-full p-6 w-[1135px] h-[450px] bg-white z-50 left-[-17.5rem] flex overflow-hidden items-center outline outline-4 outline-[#f5f5f6] -outline-offset-9 z-[-10] cursor-mouse opacity-0 translate-y-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:opacity-100 group-hover:translate-y-0"
+              >
+                <div class="w-[216px] h-[445px]">
+                  <div
+                    class="w-[216px] h-[330px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0"
+                  >
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer font-semibold">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Makeup
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Lipstick
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Lip Gloss
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Lip Liner
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Mascara
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Eyeliner
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kaja
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Eyeshadow
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Foundation
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Primer
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Concealer
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Compact
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Nail Polish
+                          </td>
+                          </tr>
+                      </tbody>
+                      
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[406px] bg-[#f5f5f6] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Skincare, Bath & Body
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Face Moisturiser
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Cleanser
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Masks & Peel
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sunscreen
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Serum
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Face Wash
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Eye Cream
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Lip Balm
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Body Lotion
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Body Wash
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Body Scrub
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Body Cream
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Baby Care
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Masks
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px]">
+                  <div class="w-[216px] h-[344px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Haircare
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shampoo
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Conditioner
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hair Cream
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Hair Oil
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hair Gel
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hair Color
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hair Serum
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hair Accessory
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >                                                               
+                              Fragrances
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Perfume
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Deodorant
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Body Mist
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[410px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Appliances
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hair Straightener
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hair Dryer
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Epilator
+                          </td>
+                          </tr>
+                      </tbody>
+                        <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>       
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Mens's Grooming
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Trimmers
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Beard Oil
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Hair Wax
+                          </td>
+                          </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Beauty Gift & makeup Set
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Beauty Gift
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Makeup Kit
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Premium Beauty
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Wellness & Hygiene
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-white">
+                  <div class="w-[216px] h-[400px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Top Brands
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Lakme
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Maybeline
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            LOreal
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Philips
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bath & Body Works
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            THE BODY SHOP
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Biotique
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Mamaearth
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            MCaffeine
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Nivea
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Lotus Herbals
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            LOreal Professionnel
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            KAMA AYURVEDA
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            M.A.C
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Forest Essentials
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <!-- DROPDOWN -->
+            </div>
+          </div>
+
+          <div class="h-[80px] flex flex-col justify-end items-center relative">
+            <div
+              class="group flex flex-col justify-between relative w-[66px] h-[50px] items-center cursor-pointer"
+            >
+              <a href="#" class="font-bold text-sm">GENZ</a>
+              <div
+                class="block py-[2px] w-0 bg-[#00C2D4] opacity-0 transition-[width,opacity] duration-300 ease-[cubic-bezier(.17,.67,.83,.67)] group-hover:w-full group-hover:opacity-100"
+              ></div>
+              <!-- DROPDOWN -->
+               <div
+                class="invisible absolute top-full p-6 w-[1135px] h-[450px] bg-white z-50 left-[-21.9rem] flex overflow-hidden items-center outline outline-4 outline-[#f5f5f6] -outline-offset-9 z-[-10] cursor-mouse opacity-0 translate-y-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:opacity-100 group-hover:translate-y-0"
+              >
+                <div class="w-[216px] h-[445px]">
+                  <div
+                    class="w-[216px] h-[370px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0"
+                  >
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer font-semibold">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Women's Western Wear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Dresses Under ₹599
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Top Under ₹399
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jeans Under ₹599
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Trousers Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           T-shirts Under ₹299
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shirts Under ₹499
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Skirts Under ₹499
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shorts Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Co-ords Under ₹799
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Jumpsuits Under ₹899
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Track pants Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Jackets Under ₹899
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Sweatshirts Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Sweaters Under ₹899
+                          </td>
+                          </tr>
+                      </tbody>
+                      
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[321px] bg-[#f5f5f6] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Women's Ethnic Wear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kurtas Under ₹399
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kurtis Under ₹499
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kurta sets Under ₹499
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Ethnic Dresses Under ₹999
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Palazzos Under ₹799
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Lingerie & Loungewear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bras Under ₹399
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Night suits Under ₹799
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Nightdresses Under ₹999
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Lounge pants Under ₹999
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Briefs Under ₹599
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px]">
+                  <div class="w-[216px] h-[367px] bg-white text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Men's Casual Wear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            T-shirts Under ₹299
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shirts Under ₹499
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jeans Under ₹599
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Trousers Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Shorts Under ₹599
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Track pants Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jackets Under ₹899
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sweaters Under ₹999
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sweatshirts Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Co-ords Under ₹999
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >                                                               
+                              Men's Occassion Wear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kurtas Under ₹799
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Kurta Sets Under ₹999
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-[#f5f5f6]">
+                  <div class="w-[216px] h-[390px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Women's Footwear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Heels Under ₹599
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Flats Under ₹499
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Casual shoes Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports shoes Under ₹999
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Flip flops Under ₹799
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Boots Under ₹999
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Ballerinas Under ₹999
+                          </td>
+                          </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>       
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 text-sm"
+                            >
+                              Mens's Footwear
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Casual shoes Under ₹799
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sports shoes Under ₹999
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Flip flops Under ₹499
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Formal shoes Under ₹999
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sandals Under ₹799
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Boots Under ₹999
+                          </td>
+                          </tr>
+                      </tbody>
+                    </table>  
+                  </div>
+                </div>
+                <div class="w-[216px] h-[445px] bg-white">
+                  <div class="w-[216px] h-[413px] text-left flex items-center gap-10 justify-end opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Beauty & Grooming
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Skincare Under ₹299
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Haircare Under ₹399
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Bath & Body Under ₹399
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            MakeUp Under ₹299
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Fragrances Under ₹399
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Appliances Under ₹999
+                          </td>
+                      </tbody>
+                       <tr>
+                        <td>
+                          <hr class="w-[140px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr> 
+                      <thead>
+                        <tr>
+                          <th class="w-[191px] h-[31px] cursor-pointer ">
+                            <p
+                              class="text-[#00C2D4] w-[191px] h-[39px] pt-4 font-semibold text-sm"
+                            >
+                              Accessories
+                            </p>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Jewellery Under ₹299
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Handbags Under ₹499
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Clutches Under ₹999
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Backpacks Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Wallets Under ₹499
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Sunglasses Under ₹699
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Belts Under ₹799
+                          </td>
+                          <td class="w-[191px] h-[23px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Caps Under ₹899
+                          </td>
+                      </tbody>
+
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <!-- DROPDOWN -->
+            </div>
+          </div>
+
+          <div class="h-[80px] flex flex-col justify-end items-center relative">
+            <div
+              class="group flex flex-col justify-between relative w-[66px] h-[50px] items-center cursor-pointer"
+            >
+              <a href="#" class="font-bold text-sm">STUDIO</a>
+              <div
+                class="block py-[2px] w-0 bg-[#f85175] opacity-0 transition-[width,opacity] duration-300 ease-[cubic-bezier(.17,.67,.83,.67)] group-hover:w-full group-hover:opacity-100"
+              ></div>
+              <!-- DROPDOWN -->
+               <div
+                class="invisible absolute top-full w-[545px] h-[400px] bg-white z-50  flex overflow-hidden items-center outline outline-4 outline-[#f5f5f6] -outline-offset-9 z-[-10] cursor-mouse opacity-0 translate-y-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:opacity-100 group-hover:translate-y-0"
+              >
+                  <div
+                    class="w-[545px] h-[380px] text-center flex flex-col items-center gap-[5px] justify-center p-5 opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0">
+                  <!-- <div class="w-[514px] h-[274px]  flex items-center flex-col"> -->
+                    <!-- <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg_QbUWSXMkU9ZGfdiVVpHc4g0pblOj8MANJDB8auz3Q&s=10" alt="" class="h-[100%]"> -->
+                     <img src="https://studio.galleri5.com/static/media/myntraStudio.64eb0dde.png" alt="" class="w-[50%]">
+                      <p class="w-[288px]">Your daily inspiration for everything<br>fashion</p>
+                     <img src="https://blog.myntra.com/wp-content/uploads/2022/04/Myntra_Style_Squad_2.jpg" alt="">
+
+                     </div>
+                     
+                  <!-- </div> -->
+                  </div>
+              </div>
+              <!-- DROPDOWN -->
+            </div>
+          </div>
+        </section>
+        <section class="w-[600px] h-[16] flex items-center justify-between">
+          <div
+            class="w-[366px] h-[40px] rounded flex overflow-hidden bg-[#f5f5f6]"
+          >
+            <div class="w-[41px] h-[40px] flex items-center justify-center">
+              <i class="fa-solid fa-magnifying-glass text-[#9494a4]"></i>
+            </div>
+            <input
+              type="text"
+              placeholder="Search for products, brand and more"
+              class="text-sm h-[40px] w-[325px] bg-[#f5f5f6] focus:outline-none focus:ring-0"
+            />
+          </div>
+
+          <section class="w-[194px] h-[40px] flex justify-center items-center">
+            <div
+              class="group w-[66px] h-[80px] flex flex-col items-center justify-end"
+            >
+              <i
+                class="fa-regular fa-user text-[#9494a4] w-[24px] h-[24px]"
+              ></i>
+              <h1 class="text-sm font-bold w[36px] h-[32px]">Profile</h1>
+              <div
+                class="block py-[2px] w-0 bg-[#f85175] opacity-0 transition-[width,opacity] duration-300 ease-[cubic-bezier(.17,.67,.83,.67)] group-hover:w-full group-hover:opacity-100"
+              ></div>
+              <!-- DROPDOWN -->
+              <div
+                class="invisible absolute top-full p-6 w-[292px] h-[390px] bg-white z-50 right-[40px]  overflow-hidden flex items-center outline outline-4 outline-[#f5f5f6] -outline-offset-9 z-[-10] cursor-mouse opacity-0 translate-y-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:opacity-100 group-hover:translate-y-0"
+              >
+                <div class="w-[250px] h-[390px]">
+                  <div
+                    class="w-[250px] h-[390px] text-left flex flex-col items-center justify-center opacity-0 -translate-y-8 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.8,.15,.4,.78)] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0"
+                  >
+                    <div class="w-[250px] h-[36px] flex flex-col">
+                      <h1 class="w-[250px] h-[20px] text-sm font-semibold">Welcome</h1>
+                      <p class="w-[250px] h-[14px] text-sm ">To access account and manage orders</p>
+                    </div>
+                    <div class="w-[250px] h-[64px] flex items-center">
+                      <button class="w-[150.28px] h-[38px] border font-bold text-sm text-[#f85175] ">LOGIN/SIGNUP</button>
+                    </div>
+                    <table>
+                      <tr>
+                        <td>
+                          <hr class="w-[250px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                           Orders
+                          </td>
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Wishlist
+                          </td>
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Gift Cards
+                          </td>
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Contact Us
+                          </td>
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Myntra Insider
+                          </td>
+                          
+                        </tr>
+                      </tbody>
+                      <tr>
+                        <td>
+                          <hr class="w-[250px] h-[1px] bg-[#f5f5f6]" />
+                        </td>
+                      </tr>
+                      
+                      <tbody>
+                        <tr class="cursor-pointer flex flex-col">
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Myntra Credit
+                          </td>
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Coupons
+                          </td>
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">
+                            Saved Cards
+                          </td>
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">Shaved VPA</td>
+                          <td class="w-[250px] h-[25px] text-[14px] transition-font,translate duration-300 ease-in-out hover:font-bold hover:translate-x-1.5">Shaved Addresses</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <!-- DROPDOWN -->
+            </div>
+
+            <div
+              class="w-[63px] h-[40px] flex flex-col items-center justify-center"
+            >
+              <!-- <i class="fa-regular fa-user text-[#9494a4] w-[24px] h-[24px]"></i> -->
+              <i
+                class="fa-regular fa-heart text-[#9494a4] w-[24px] h-[24px]"
+              ></i>
+              <h1 class="text-sm font-bold h-[16px]">Whishlist</h1>
+            </div>
+
+            <div
+              class="w-[55px] h-[40px] flex flex-col items-center justify-center"
+            >
+              <!-- <i class="fa-regular fa-user text-[#9494a4] w-[24px] h-[24px]"></i> -->
+              <i
+                class="fa-solid fa-bag-shopping text-[#9494a4] w-[22px] h-[22px]"
+              ></i>
+              <h1 class="text-sm font-bold w[21px] h-[16px]">Bag</h1>
+            </div>
+          </section>
+        </section>
+      </nav>
+    </header>
+    <main class="group w-[100%] h-[100vh] bg-red-300 ">
+      <section class="w-[1351px] h-[630px] bg-white overflow-hidden  flex flex-col items-center justify-center"> 
+        <img src="https://blog.myntra.com/wp-content/uploads/2025/12/Untitled-design-3.png" alt="" class="w-[95%]">
+      </section>
+      <!-- <section class="w-full h-[127.52px] bg-blue-300 flex ">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/023/871/675/small/levis-logo-brand-symbol-design-clothes-fashion-illustration-free-vector.jpg" alt="">
+        <div class="h-[125px] w-[5px]"></div>
+        <img src="https://static.vecteezy.com/system/resources/previews/024/455/386/non_2x/us-polo-assn-brand-logo-symbol-with-name-black-clothes-design-icon-abstract-illustration-free-vector.jpg" alt="">
+        <div class="h-[125px] w-[5px]"></div>
+        <img src="https://cdn.britannica.com/94/193794-050-0FB7060D/Adidas-logo.jpg" alt="">
+        <div class="h-[125px] w-[5px]"></div>
+        <img src="https://media.designrush.com/inspiration_images/134805/conversions/_1512076803_93_Nike-desktop.jpg" alt="">
+        <div class="h-[125px] w-[5px]"></div>
+        <img src="https://1000logos.net/wp-content/uploads/2020/07/Jockey-Logo.png" alt="">
+        <div class="h-[125px] w-[5px]"></div>
+        <img src="https://1000logos.net/wp-content/uploads/2017/05/PUMA-Logo-20082.jpg" alt="">
+        <div class="h-[125px] w-[5px]"></div>
+        <img src="https://download.logo.wine/logo/H%26M/H%26M-Logo.wine.png" alt="">
+        <div class="h-[125px] w-[5px]"></div>
+        <img src="https://hrxtech.eu/cdn/shop/files/Logo.webp?v=1744102126" alt="">
+        <div class="h-[125px] w-[5px]"></div>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-I4gu8fAq7wj4kK8ya_adUNvVHmxKFnkfISIgzpxp9w&s=10" alt="">
+        <div class="h-[125px] w-[5px]"></div>
+        <img src="https://mallofthemillennium.s3.ap-south-1.amazonaws.com/BrandsImages/16092023160444290_brlo.png" alt="">
+      </section> -->
+      <section class="logo-slider-wrapper relative h-[128px] w-full overflow-hidden bg-white py-3">
+        <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent"></div>
+
+        <div class="animate-logo-marquee items-center gap-6 pr-6">
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYhIZ9Ku5Hudpqlz2ChKLf0s6poIpXky6XOMBwcyQt1A&s=10" alt="Levi's" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://static.vecteezy.com/system/resources/previews/024/455/386/non_2x/us-polo-assn-brand-logo-symbol-with-name-black-clothes-design-icon-abstract-illustration-free-vector.jpg" alt="U.S. Polo Assn."class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://cdn.britannica.com/94/193794-050-0FB7060D/Adidas-logo.jpg" alt="Adidas" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://media.designrush.com/inspiration_images/134805/conversions/_1512076803_93_Nike-desktop.jpg" alt="Nike" class="h-full       w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://1000logos.net/wp-content/uploads/2020/07/Jockey-Logo.png" alt="Jockey" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://1000logos.net/wp-content/uploads/2017/05/PUMA-Logo-20082.jpg" alt="Puma" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://download.logo.wine/logo/H%26M/H%26M-Logo.wine.png" alt="H&M" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://hrxtech.eu/cdn/shop/files/Logo.webp?v=1744102126" alt="HRX" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-I4gu8fAq7wj4kK8ya_adUNvVHmxKFnkfISIgzpxp9w&s=10" alt="Brand"       class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://mallofthemillennium.s3.ap-south-1.amazonaws.com/BrandsImages/16092023160444290_brlo.png" alt="Brand" class="h-full       w-full object-contain" />
+          </div>
+
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYhIZ9Ku5Hudpqlz2ChKLf0s6poIpXky6XOMBwcyQt1A&s=10" alt="Levi's" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://static.vecteezy.com/system/resources/previews/024/455/386/non_2x/us-polo-assn-brand-logo-symbol-with-name-black-clothes-design-icon-abstract-illustration-free-vector.jpg" alt="U.S. Polo Assn."class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://cdn.britannica.com/94/193794-050-0FB7060D/Adidas-logo.jpg" alt="" aria-hidden="true" class="h-full w-full        object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://media.designrush.com/inspiration_images/134805/conversions/_1512076803_93_Nike-desktop.jpg" alt="" aria-hidden="true"        class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://1000logos.net/wp-content/uploads/2020/07/Jockey-Logo.png" alt="" aria-hidden="true" class="h-full w-full       object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://1000logos.net/wp-content/uploads/2017/05/PUMA-Logo-20082.jpg" alt="" aria-hidden="true" class="h-full w-full       object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://download.logo.wine/logo/H%26M/H%26M-Logo.wine.png" alt="" aria-hidden="true" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://hrxtech.eu/cdn/shop/files/Logo.webp?v=1744102126" alt="" aria-hidden="true" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-I4gu8fAq7wj4kK8ya_adUNvVHmxKFnkfISIgzpxp9w&s=10" alt=""        aria-hidden="true" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex h-[90px] w-[150px] shrink-0 items-center justify-center rounded bg-white p-2">
+            <img src="https://mallofthemillennium.s3.ap-south-1.amazonaws.com/BrandsImages/16092023160444290_brlo.png" alt="" aria-hidden="true"       class="h-full w-full object-contain" />
+          </div>
+        </div>
+      </section>
+    
+      <section class="flex h-[98px] w-full items-center justify-center bg-white">
+        <h1
+          class="bg-gradient-to-r from-[#7c1561] via-[#d93617] to-[#7c1561] bg-clip-text text-[35px]  font-[900] uppercase tracking-[0.06em]   text-transparent font-['Montserrat',sans-serif]"
+        >
+          SHOP BY CATEGORY
+        </h1>
+      </section>
+
+      <section class="w-full h-[272.33px] flex items-center justify-center gap-8">
+        <!-- Ethnic Wear -->
+            <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzDbBv1xzMpqenBFdxdzqhJtsd_l3Ro4vHbrEqCRHGYw&s=10"
+                alt="Ethnic Wear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Ethnic Wear</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">50-80% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Ethnic Wear   -->
+
+        <!-- Casual Wear -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvRi9YmljyIJJy5OHbBkXOdhSJVY2lTOPxmXip2NUi-Q&s=10"
+                alt="Casual Wear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Casual Wear</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">40-80% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Casual Wear -->
+
+        <!-- Mens Activewear -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS58WJ9ZRgYcGRXbfZVIV9hH-RZ-wqje4aY0Mmjmat4sw&s=10"
+                alt="Man's Activeear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Man's Activewear</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">30-70% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Mens Activewear -->
+
+        <!-- Women Activewear -->
+         
+        <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ1XpWY2LMENgtKliSeL8TLyRdSYL8cr7n7O9M6lp5_g&s=10"
+                alt="Women's Activewear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Women's Activewear</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">30-70% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Women Activewear -->
+
+        <!-- western wear -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIG7RwNZs3j_ihgqiTjL58NkR74qC682nRC9LNqgSs0A&s=10"
+                alt="Women's Activewear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Western Wear</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">40-80% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- western wear -->
+
+        <!-- Sport wear -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV9ZDEDZERpIBz84Ivt3NJXk3_-zOY0LKh8Ou6YABJ-Q&s=10"
+                alt="Sportswear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Sportswear</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">30-80% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Sport wear -->
+      </section>
+
+      <section class="w-full h-[272.33px] flex items-center justify-center gap-8 mt-8">
+        <!-- Mens Footwear -->
+            <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7bEQIT1G7WugO04OIyN9mAJsIfzN5P5QyvNsowm-m3A&s=10"
+                alt="Ethnic Wear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Man's Footwear</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">50-70% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Mens Footwear   -->
+
+        <!-- Bags,Belts & Wallets -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://celticindia.com/cdn/shop/files/lb-886la-1409-tan.png?v=1779777108&width=1322"
+                alt="Casual Wear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Bags, Belts & Wallets</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">40-70% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Bags,Belts & Wallets -->
+
+        <!-- Handbags -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgaY_gCxMqJ2FgkGAyn1G_-AIozqoZhLaDsD27JzxUfw&s=10"
+                alt="Man's Activeear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Handbags</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">40-80% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Handbags -->
+
+        <!-- Headphones & Speakers -->
+         
+        <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqy_dc4CTLKs_ebBU9O2YvPq8j1xZAUVNrVbAbsL6P5g&s=10"
+                alt="Headphones & Speakers"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Headphones & Speakers</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">UP TO 70% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Headphones & Speakers -->
+
+        <!-- Jewellery -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1NlqSgAbPxr32tRZ-JqxUSNr6GA4pa4sXysA0MJSVGg&s=10"
+                alt="Jewellery"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Jewellery</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">UP TO 80% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Jewellery -->
+
+        <!-- Sleepwear -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZQXmDTLviHWGzOjRDL3hHXNOq5pThrvuEQR8N57dzsQ&s=10"
+                alt="Sleepwear"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Sleepwear</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">30-70% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Sleepwear -->
+      </section>
+
+      <section class="w-full h-[272.33px] flex items-center justify-center gap-8 mt-8">
+        <!-- Bags & Backpacks -->
+            <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md ">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh-LUosVeQutHEhVMsrq-kN4MT7Y1E-gy3RGmbK0p5TA&s=10"
+                alt="Bags & Backpacks"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Bags & Backpacks</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">30-80% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Bags & Backpacks   -->
+
+        <!-- Trolleys & Luggage Bags -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md ">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://assets.myntassets.com/assets/images/2026/NOVEMBER/13/e632e3b97e07418ead73dc5836dc22ae.jpg"
+                alt="Trolleys & Luggage Bags"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Trolleys & Luggage Bags</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">30-70% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Bags,Belts & Wallets -->
+
+        <!-- Flip-Flops -->
+         <div class="group relative flex h-[272.33px] w-[180px] flex-col items-center overflow-hidden bg-gradient-to-br from-[#c85ae8] via-[#d946a6] to-[#9b6bff] p-2 gap-4 text-white shadow-sm cursor-pointer transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-md">
+           
+            <div class="h-[200px] w-full overflow-hidden bg-amber-950/20">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWXSew2yJ07NhrgIHofbYB_8XbrN61hwMa6YzNWD-sIA&s=10"
+                alt="Flip-Flops"
+                class="h-full w-full object-cover object-top transition-transform duration-300 ease-in-out hover:scale-105"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col items-center justify-center text-center leading-tight">
+              <h1 class="text-[13px] font-medium tracking-wide">Flip-Flops</h1>
+              <p class="mt-0.5 text-[19px] font-extrabold tracking-tight">30-70% OFF</p>
+              <p class="mt-0.5 text-[13px] font-medium">Shop Now</p>
+            </div>
+          </div>
+        <!-- Flip-Flops -->
+
+      </section>
+
+      <section class="w-full h-[680px] mt-8 flex flex-col items-center justify-center">
+        <div class="w-[1080px] h-[435px] flex">
+          <div class="w-[175px] h-[435px]">
+            <ul>
+              <li class="w-[155px] h-[14px] text-[0.8rem] font-bold">ONLINE SHOPPING</li>
+              <li class="w-[155px] h-[37px] pt-4 text-sm">Men</li>
+              <li class="w-[155px] h-[23px] text-sm">Women</li>
+              <li class="w-[155px] h-[23px] text-sm">Kids</li>
+              <li class="w-[155px] h-[23px] text-sm">Home</li>
+              <li class="w-[155px] h-[23px] text-sm">Beauty</li>
+              <li class="w-[155px] h-[23px] text-sm">Genz</li>
+              <li class="w-[155px] h-[23px] text-sm">Gift Cards</li>
+              <li class="w-[155px] h-[23px] text-sm">Myntra Insider</li>
+            </ul>
+            <ul class="mt-2">
+              <li class="w-[155px] h-[14px] text-[0.8rem] font-bold">USEFUL LINKS</li>
+              <li class="w-[155px] h-[37px] pt-4 text-sm">Blog</li>
+              <li class="w-[155px] h-[23px] text-sm">Careers</li>
+              <li class="w-[155px] h-[23px] text-sm">Site Map</li>
+              <li class="w-[155px] h-[23px] text-sm">Corporate Information</li>
+              <li class="w-[155px] h-[23px] text-sm">Whitehat</li>
+              <li class="w-[155px] h-[23px] text-sm">Cleartrip</li>
+              <li class="w-[155px] h-[23px] text-sm">Myntra Global</li>
+            </ul>
+          </div>
+          <div class="w-[162px] h-[341px]">
+            <ul>
+              <li class="w-[162px] h-[14px] text-[0.8rem] font-bold">CUSTOMER POLICIES</li>
+              <li class="w-[162px] h-[37px] pt-4 text-sm">Contact Us</li>
+              <li class="w-[162px] h-[23px] text-sm">FAQ</li>
+              <li class="w-[162px] h-[23px] text-sm">T&C</li>
+              <li class="w-[162px] h-[23px] text-sm">Terms Of Use</li>
+              <li class="w-[162px] h-[23px] text-sm">Track Orders</li>
+              <li class="w-[162px] h-[23px] text-sm">Shipping</li>
+              <li class="w-[162px] h-[23px] text-sm">Cancellation</li>
+              <li class="w-[162px] h-[23px] text-sm">Privacy policy</li>
+              <li class="w-[162px] h-[23px] text-sm">Grievance Redressal</li>
+              <li class="w-[162px] h-[23px] text-sm">FSSAI Food Saftey</li>
+              <li class="w-[162px] h-[23px] text-sm">Connect app</li>
+              <li class="w-[162px] h-[23px] text-sm">Dark Pattern Self Audit</li>
+              <li class="w-[162px] h-[23px] text-sm">Certification</li>
+            </ul>
+          </div>
+          <div class="w-[360px] h-[177px] flex flex-col justify-evenly gap-4">
+            <h1 class="w-[360px] h-[44px] text-sm font-bold">
+              EXPERIENCE MYNTRA APP ON MOBILE
+            </h1>
+            <div class="w-[282.36px] h-[47px] overflow-hidden bg-[url('https://i.pinimg.com/736x/fd/75/c0/fd75c0b874a3b2278a234befb8abc283.jpg')] bg-cover bg-center bg-no-repeat">
+
+            </div>
+            <div class="w-[360px] h-[50px] flex flex-col justify-evenly">
+              <h1 class="text-sm font-bold">KEEP IN TOUCH</h1>
+              <div class="w-[360px] h-[20px] flex">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/018/930/698/small/facebook-logo-facebook-icon-transparent-free-png.png" alt="" width="20px">
+              <img src="https://static.vecteezy.com/system/resources/previews/018/930/695/non_2x/twitter-logo-twitter-icon-transparent-free-free-png.png" alt="" width="20px">
+              <img src="https://static.vecteezy.com/system/resources/previews/023/986/704/non_2x/youtube-logo-youtube-logo-transparent-youtube-icon-transparent-free-free-png.png" alt="" width="20px">
+              <!-- <img src="https://static.vecteezy.com/system/resources/previews/016/716/474/non_2x/snapchat-icon-free-png.png" alt="" width="20px"> -->
+              </div>
+              
+            </div>
+            
+          </div>
+        </div>
+
+        <div class="w-[1080px] h-[131px]">
+          <h1 class="text-[0.8rem] font-bold">POPULAR SEARCHES</h1>
+          <hr class="w-[1080px] h-[1px]">
+
+          <div class="w-[1080px] h-[100px] text-[0.9rem] pt-7">
+            Makeup | Dresses For Girls | T-Shirts | Sandals | Headphones | Babydolls | Blazers For Men | Handbags | Ladies Watches | Bags | Sport Shoes | Reebok Shoes | Puma Shoes | Boxers | Wallets | Tops | Earrings | Fastrack Watches | Kurtis | Nike | Smart Watches | Titan Watches | Designer Blouse | Gowns | Rings | Cricket Shoes | Forever 21 | Eye Makeup | Photo Frames | Punjabi Suits | Bikini | Myntra Fashion Show | Lipstick | Saree | Watches | Dresses | Lehenga | Nike Shoes | Goggles | Bras | Suit | Chinos | Shoes | Adidas Shoes | Woodland Shoes | Jewellery | Designers Sarees
+          </div>
+        </div>
+
+        <div class="w-[1080px] h-[19px] text-[0.9rem] mt-10 flex items-center justify-evenly gap-12">
+          <p class="font-normal w-[326.66px] h-[19px]">In case of any concern, <b class="text-blue-500">Contact Us</b></p>
+            <p class="w-[326.67px] h-[19px] text-center">© 2026 www.myntra.com. All rights reserved.</p>
+            <p class="w-[326.67px] h-[19px] text-end">A Flipkart company</p>
+
+        </div>
+        <hr class="h-[1px] w-[1080px] mt-7">
+      </section>
+    </main>
+    
+  </body>
+</html>
